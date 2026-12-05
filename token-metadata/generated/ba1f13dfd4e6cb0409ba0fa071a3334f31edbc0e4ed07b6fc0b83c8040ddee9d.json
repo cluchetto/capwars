@@ -1,0 +1,12 @@
+{
+  "banner": "https://raw.githubusercontent.com/cluchetto/capwars/token-assets/token-metadata/generated/b98488c879cc52ab2583ad43508fd801ec65a7dfe282f30b22c056ad271512fe.png",
+  "name": "GPU GOBLIN",
+  "symbol": "GPU",
+  "description": "GPU GOBLIN ($GPU). A tiny goblin with an enormous compute appetite. Born between a humming fan, an unfinished render and a model that definitely needs more VRAM. More tabs. More tokens. More snacks for the silicon gremlin.",
+  "image": "https://raw.githubusercontent.com/cluchetto/capwars/token-assets/token-metadata/generated/7468fc403770a7577bc2ec2086edbd4da1489b0b4e35cfa03947c71910b68682.png",
+  "website": "https://github.com/GPU-Goblin",
+  "external_url": "https://github.com/GPU-Goblin",
+  "extensions": {
+    "website": "https://github.com/GPU-Goblin"
+  }
+}
