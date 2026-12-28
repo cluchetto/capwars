@@ -1,1 +1,32 @@
-{"version":1,"factions":[]}
+{
+  "version": 1,
+  "firstTradeSlot": 487023932,
+  "hybridFromSlot": 486971394,
+  "platform": "Bghku8y1fSj9Rx2gyZMNLX7LaaXsabeqnkw4ctg2z5Hk",
+  "program": null,
+  "mode": "wallet",
+  "reserveWsol": "62nfiWbRTZrwhWrkudVPza9hKVCFBTmym6euSvKr5HoG",
+  "vault": "72mKYVkGn4wYNnNJpCjp4hKfdfe9hrQvjQGjpsS2hR5a",
+  "curve": "HU5WevJNunKDhF6Nw7CCwyMdaQPuFZ8Rm2bxPmHG2tWo",
+  "wsol": "nvZhFU8UKx9DA3oXS3TFLCZ7fodyKLWM7eBs78cNeFZ",
+  "factions": [
+    {
+      "id": "us",
+      "lat": 40.7128,
+      "lon": -74.006,
+      "mint": "CuoyUCHtSCd961wMKj7UcTNxuc1rr516WGmX9LPK4ecX",
+      "inactive": false,
+      "pool": "H1LfmL85ttSH7y1ckRpGUK8jKtFSCKBLfvsvwffr8dSH",
+      "cp": "DtX88eiLChFCHnkcCVraD94Ap4dJWnd1PD9CLbisHFgM"
+    },
+    {
+      "id": "ir",
+      "lat": 35.6892,
+      "lon": 51.389,
+      "mint": "EGZhZoczL5HQLhPANGqxKcnkdtXbo9dsyZfzaM7C5F2D",
+      "inactive": false,
+      "pool": "64YTVWaqKeHZjmwAiZE8FJ3wEBNA9bLiVTTN5AZ12921",
+      "cp": "CwNWduFAKyPFLefkEDJtNLSVHtHK9afdeDUEUeHv2eZ8"
+    }
+  ]
+}

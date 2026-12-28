@@ -105,3 +105,27 @@ test('curve uses live reserves and remaining mint supply, missing account fails 
   value[0] = null;
   await assert.rejects(run(), /account/);
 });
+test('opening pair keeps the first launch, excludes earlier wallet history and resumes',async()=>{
+ const r=JSON.parse(await readFile(new URL('../config/live.json',import.meta.url)));
+ if (!r.firstTradeSlot) return;
+ assert.equal(validateRegistry(r),true);
+ assert.throws(()=>validateRegistry({...r,factions:r.factions.filter(f=>f.id!=='ir')}));
+ const index={}, seen=[];
+ const rpc=async(method,[arg,opt])=>{
+  if(method==='getSignaturesForAddress') return arg===r.curve||opt.until?[]:
+    [{signature:'initial',slot:r.firstTradeSlot},{signature:'earlier',slot:r.firstTradeSlot-1}];
+  seen.push(arg);
+  return {meta:{err:true},transaction:{signatures:[arg]}};
+ };
+ await scan(rpc,r,index);await scan(rpc,r,index);
+ assert.deepEqual(seen,['initial']);
+ assert.equal(index.caughtUp,true);
+});
+test('a routed fee must be a direct child of the verified swap',async()=>{
+ const {curveTrades}=await import('../lib/capwars-watch.mjs');
+ const swap={programId:'LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj',accounts:['vault'],stackHeight:2};
+ const pay={programId:'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA',stackHeight:3,parsed:{type:'transferChecked',info:{destination:'vault'}}};
+ const read=(...instructions)=>curveTrades([{programId:'router'}],[{index:0,instructions}],'vault');
+ assert.equal(read(swap,pay).length,1);
+ for(const args of [[swap,pay,pay],[swap,{stackHeight:2},pay],[swap,{...pay,stackHeight:4}],[swap,{...pay,stackHeight:null}],[swap,pay,swap,pay]])assert.notEqual(read(...args).length,1);
+});
