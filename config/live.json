@@ -20,6 +20,33 @@
       "cp": "DtX88eiLChFCHnkcCVraD94Ap4dJWnd1PD9CLbisHFgM"
     },
     {
+      "id": "br",
+      "lat": -23.5505,
+      "lon": -46.6333,
+      "mint": "9NWS9T3RRAAVgEE2Z8isgyRHQERjgMAjkFWzqLSvvphy",
+      "inactive": false,
+      "pool": "4n8QD4SPnH8rQogDT74ccBTTePYCYRM3T6o35o277qGH",
+      "cp": "DuEis2VZhPYLPFv69gJHbRmSJom1pejfgqW6sfXJyLLR"
+    },
+    {
+      "id": "fr",
+      "lat": 48.8566,
+      "lon": 2.3522,
+      "mint": "79P6fv3gS3VcmiRPrkTEz6TjVpj6W52BHBQjJ1E1G4F",
+      "inactive": false,
+      "pool": "AYzBUbTijU5Amas5v1x35Ur6YfNCQL97iS95yC1787Kw",
+      "cp": "GP2iPxcARwFGUDQx2VcqdxYRRqxsFUoLQv69q8NrghCf"
+    },
+    {
+      "id": "za",
+      "lat": -33.9249,
+      "lon": 18.4241,
+      "mint": "1HkJaCgABWQJ6F5b1K7xrpUU8xJbjJD42RhCmGyMKBU",
+      "inactive": false,
+      "pool": "N2NhDqPyZeiEVvP643kT726n8AiEYwqzneUzKdXyUDF",
+      "cp": "JHHuLvMH3QfkNtjDbKe5aBJYfQBmKsZSgxEZsqCNsM6"
+    },
+    {
       "id": "ir",
       "lat": 35.6892,
       "lon": 51.389,
@@ -27,6 +54,24 @@
       "inactive": false,
       "pool": "64YTVWaqKeHZjmwAiZE8FJ3wEBNA9bLiVTTN5AZ12921",
       "cp": "CwNWduFAKyPFLefkEDJtNLSVHtHK9afdeDUEUeHv2eZ8"
+    },
+    {
+      "id": "cn",
+      "lat": 39.9042,
+      "lon": 116.4074,
+      "mint": "8NEf9WGLV71cFdf8uTZ9mALkeG9c8zES6d4xgZwuoDEt",
+      "inactive": false,
+      "pool": "8Ta1wgAbMCTisPD6rmHEogU6zKDNgAGqPEXqpWqiXEsZ",
+      "cp": "2GLvdsAwRNHnGJcYei7D1JkELYMZLAQVnsun2WVosyz2"
+    },
+    {
+      "id": "au",
+      "lat": -33.8688,
+      "lon": 151.2093,
+      "mint": "9f4DFNXJnbkhSzaQiejtKPVNWupHFmUUpc4PqP9spuY4",
+      "inactive": false,
+      "pool": "CpBVvr5wQTvZxc3sj6Xb1tKTo6zUogA4Fi4VWvz66oFR",
+      "cp": "DJ6H7eQTbmEjx1G5rquf8uUQEZqJdwtrNDYCVLUaSxPu"
     }
   ]
 }
