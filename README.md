@@ -1,18 +1,20 @@
 # CapWars
 
-**Live site: https://capwars.pages.dev**
+[CapWars](https://capwars.pages.dev) tracks seven founding factions on Solana. The game uses verified Raydium accounts and total supply after burns. A faction takes control when its influence covers strictly more than half of a country. The incumbent retains control when no faction has a majority.
 
-**Markets move. Empires rise.** A public, automatic world-conquest prototype driven by cryptocurrency market capitalizations. English by default, French available in the globe.
+## Production data
 
-## What runs here
+A Cloudflare Worker and one SQLite-backed Durable Object maintain the official history. The observer reads finalized market data every minute and checks fee events every ten minutes. It cannot sign transactions. Verified reserve deposits are accounted for separately from accrued fees.
 
-- A configurable CoinGecko collector, with an adapter boundary for future providers.
-- A deterministic geographical calculation: square root of USD market cap divided by squared great-circle distance from the capital.
-- Strictly more than 50% of a country's estimated surface is required for a new owner. Without a new majority, the incumbent keeps the country.
-- One shared state and an immutable observation journal, committed to Git. The public browser only displays that state.
-- A scheduled GitHub Actions job every five minutes, a manual trigger, and an initial run on code/configuration changes.
+- [Current world](https://capwars.pages.dev/api/current.json)
+- [Health and last observation](https://capwars.pages.dev/api/status.json)
+- [Latest UTC daily checkpoint](https://capwars.pages.dev/api/backup.json)
 
-**Financial scope:** fee collection is not connected. Reserves start at zero; market trading volume is never counted as collected fees. Captures record a budget of zero until an actual fee-accounting integration is added. No wallet keys, admin interface, transaction signing, buybacks or burns are included. The target game fee split remains 25% project / 75% reserves on 2% net game fees; this repository neither creates tokens nor enforces those fees on-chain.
+GitHub Actions verifies and mirrors that checkpoint once daily at 03:23 UTC, subject to scheduler delays. The workflow can also be started manually. It replays every new observation, checks the chain of hashes and recomputes country ownership and reserves before it writes to `state/live/`. The history is split into pages of 288 observations. There is only one production writer, on Cloudflare. Do not run the old observer to update the live branch. Changes to `config/live.json` require a matching deployment of the Cloudflare observer.
+
+## Historical demo documentation
+
+The following instructions concern the separate CoinGecko demo and the former GitHub-based deployment only. The old schedule is disabled.
 
 ## Configure tokens
 

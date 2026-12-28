@@ -1,20 +1,9 @@
-name: Update world
+name: Daily CapWars backup
 
 on:
   schedule:
-    - cron: '2-57/5 * * * *'
+    - cron: '23 3 * * *'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'config/**'
-      - 'collector/**'
-      - 'lib/**'
-      - 'scripts/**'
-      - 'public/**'
-      - 'tests/**'
-      - 'package.json'
-      - '.github/workflows/update-world.yml'
 
 permissions:
   contents: read
@@ -44,26 +33,16 @@ jobs:
         run: |
           npm run tokens:check
           npm test
-      - name: Observe live factions and finalized fee events
-        env:
-          SOLANA_RPC_URL: ${{ secrets.SOLANA_RPC_URL }}
-        run: node scripts/live.mjs
-      - name: Refresh the separate demo while the game is waiting
-        if: hashFiles('state/live/current.json') != ''
-        continue-on-error: true
-        env:
-          COINGECKO_DEMO_API_KEY: ${{ secrets.COINGECKO_DEMO_API_KEY }}
-          COINGECKO_PRO_API_KEY: ${{ secrets.COINGECKO_PRO_API_KEY }}
-        run: |
-          if grep -q 'awaiting-seven-mints' state/live/current.json; then npm run update; fi
+      - name: Verify and mirror daily Cloudflare checkpoint
+        run: node scripts/backup.mjs
       - name: Commit and publish one consistent state
         run: |
           git add -- state/
           if git diff --cached --quiet; then
-            echo "No new market observation."
+            echo "No change to the daily backup."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Record market observation"
+          git commit -m "Archive verified daily Cloudflare checkpoint"
           git push origin HEAD:main
